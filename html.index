@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toko Renyah | Camilan Rumahan Renyah &amp; Gurih di Semarang</title>
+<meta name="description" content="Toko Renyah menjual camilan rumahan renyah dan gurih di Semarang: keripik singkong, keripik pisang, kacang bawang, dan stik keju. Pesan lewat WhatsApp.">
+<meta name="theme-color" content="#8c1c13">
+<meta property="og:title" content="Toko Renyah">
+<meta property="og:description" content="Camilan rumahan, renyah tiap gigitan.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--marun:#8c1c13;--emas:#ffc23c;--krim:#fff8ea;--teks:#2b1710}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--krim);color:var(--teks);line-height:1.6;padding-bottom:150px}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+header{background:var(--marun);color:#fff;padding:24px 0 64px;border-radius:0 0 40px 40px}
+.nama{font-weight:800;font-size:1.2rem;color:var(--emas)}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;margin:40px 0 16px;max-width:14ch}
+.btn{display:inline-block;background:var(--emas);color:var(--teks);border:0;border-radius:99px;padding:12px 22px;font:800 1rem inherit;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0004}
+.btn:active{transform:scale(.95)}
+header .btn{margin-top:24px}
+h2{font-size:1.8rem;margin:48px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.kartu{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 16px #8c1c1318;transition:opacity .6s,transform .6s,translate .25s}
+.kartu:hover{translate:0 -6px}
+.js .muncul{opacity:0;transform:translateY(30px)}
+.js .muncul.tampil{opacity:1;transform:none}
+.foto{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7a8,#ffc23c);font-size:4rem}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.isi{padding:16px}
+.isi h3{font-size:1.05rem;line-height:1.35}
+.harga{color:var(--marun);font-weight:800;font-size:1.2rem}
+.jumlah{display:flex;align-items:center;gap:14px;margin-top:12px}
+.jumlah button{width:42px;height:42px;border-radius:50%;border:0;background:var(--marun);color:#fff;font-size:1.3rem;cursor:pointer;transition:transform .15s,background .2s}
+.jumlah button:hover{background:#b92d20}
+.jumlah button:active{transform:scale(.85)}
+.subtotal{margin-top:8px;font-size:.9rem}
+footer{margin-top:56px}
+footer a{color:var(--marun);font-weight:600;margin-right:16px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -6px 24px #0002;padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.total{font-size:1.25rem;font-weight:800}
+#info{width:100%;color:var(--marun);font-size:.9rem}
+@media(max-width:480px){.bar .btn{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="nama">Toko Renyah</p>
+    <h1>Camilan rumahan, renyah tiap gigitan</h1>
+    <p>Camilan rumahan renyah &amp; gurih, pesan langsung lewat WhatsApp.</p>
+    <a class="btn" href="#produk">Lihat produk</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 id="produk">Produk kami</h2>
+  <div class="grid" id="daftar"></div>
+</main>
+
+<footer class="wrap">
+  <p><b>Jam buka:</b> Senin–Sabtu, 08.00–17.00 WIB</p>
+  <p><b>Alamat:</b> Jl. Merdeka No. 10, Semarang</p>
+  <p id="tautan"></p>
+</footer>
+
+<div class="bar">
+  <div class="wrap">
+    <div>
+      <div id="item">0 item</div>
+      <div class="total" id="total">Rp0</div>
+    </div>
+    <a class="btn" id="pesan" target="_blank" rel="noopener">Pesan lewat WhatsApp</a>
+    <p id="info" role="status"></p>
+  </div>
+</div>
+
+<script>
+// ===== GANTI DATA TOKO DI SINI =====
+const WHATSAPP = "6281234567890";
+const INSTAGRAM = "";   // contoh: "https://instagram.com/namatoko"
+const MAPS = "";        // tempel link Google Maps
+const PRODUK = [
+  {nama:"Keripik singkong balado", ukuran:"250 g", harga:15000, foto:"produk1.jpg", ikon:"🍠"},
+  {nama:"Keripik pisang cokelat",  ukuran:"200 g", harga:18000, foto:"produk2.jpg", ikon:"🍌"},
+  {nama:"Kacang bawang",           ukuran:"250 g", harga:22000, foto:"produk3.jpg", ikon:"🥜"},
+  {nama:"Stik keju",               ukuran:"200 g", harga:20000, foto:"produk4.jpg", ikon:"🧀"}
+];
+// ===================================
+
+const $ = id => document.getElementById(id);
+const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+const jumlah = PRODUK.map(() => 0);
+
+PRODUK.forEach((p, i) => {
+  const kartu = document.createElement("article");
+  kartu.className = "kartu muncul";
+  kartu.innerHTML = `
+    <div class="foto">
+      <span aria-hidden="true">${p.ikon}</span>
+      <img src="${p.foto}" alt="${p.nama}" loading="lazy" onerror="this.remove()">
+    </div>
+    <div class="isi">
+      <h3>${p.nama}</h3>
+      <p>${p.ukuran}</p>
+      <p class="harga">${rupiah(p.harga)}</p>
+      <div class="jumlah">
+        <button type="button" aria-label="Kurangi ${p.nama}">−</button>
+        <b aria-live="polite">0</b>
+        <button type="button" aria-label="Tambah ${p.nama}">+</button>
+      </div>
+      <p class="subtotal">Subtotal: Rp0</p>
+    </div>`;
+  const [kurang, tambah] = kartu.querySelectorAll("button");
+  const ubah = selisih => {
+    jumlah[i] = Math.max(0, jumlah[i] + selisih);
+    kartu.querySelector("b").textContent = jumlah[i];
+    kartu.querySelector(".subtotal").textContent = "Subtotal: " + rupiah(jumlah[i] * p.harga);
+    perbarui();
+  };
+  kurang.onclick = () => ubah(-1);
+  tambah.onclick = () => ubah(1);
+  $("daftar").appendChild(kartu);
+});
+
+function perbarui() {
+  let total = 0, item = 0;
+  const baris = [];
+  PRODUK.forEach((p, i) => {
+    if (!jumlah[i]) return;
+    const sub = jumlah[i] * p.harga;
+    total += sub;
+    item += jumlah[i];
+    baris.push(`- ${p.nama} (${p.ukuran}) x ${jumlah[i]} = ${rupiah(sub)}`);
+  });
+  $("item").textContent = item + " item";
+  $("total").textContent = rupiah(total);
+  $("info").textContent = "";
+  const teks = `Halo Toko Renyah, saya mau pesan:\n${baris.join("\n")}\n\nJumlah item: ${item}\nTotal: ${rupiah(total)}\n\nNama:\nAlamat pengiriman:`;
+  $("pesan").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(teks)}`;
+}
+
+$("pesan").addEventListener("click", e => {
+  if (jumlah.every(n => n === 0)) {
+    e.preventDefault();
+    $("info").textContent = "Pilih minimal satu produk dulu.";
+  }
+});
+
+[["Instagram", INSTAGRAM], ["Lihat di Maps", MAPS]].forEach(([label, url]) => {
+  if (!url) return;
+  const a = document.createElement("a");
+  a.href = url;
+  a.textContent = label;
+  a.target = "_blank";
+  a.rel = "noopener";
+  $("tautan").appendChild(a);
+});
+
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const pengamat = new IntersectionObserver(daftar => daftar.forEach(d => {
+    if (d.isIntersecting) {
+      d.target.classList.add("tampil");
+      pengamat.unobserve(d.target);
+    }
+  }), {threshold: 0.15});
+  document.querySelectorAll(".muncul").forEach(el => pengamat.observe(el));
+}
+
+perbarui();
+</script>
+</body>
+</html>
